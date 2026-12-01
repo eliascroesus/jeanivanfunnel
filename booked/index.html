@@ -16,13 +16,24 @@
 <link rel="dns-prefetch" href="https://vimeo.com">
 <link rel="stylesheet" href="/assets/site/style.css">
 </head>
-<body data-page="booked">
+<body data-page="booked" class="theme-lime">
 
 <div class="gbar"><span class="dot"></span><span><b>614 people</b> trading with Jean right now</span></div>
 
 <header class="hero">
   <div class="wrap">
-    <h1 class="warn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2z"/><path d="M12 9v5m0 3v.5" stroke="#070707" stroke-width="2.4" stroke-linecap="round"/></svg><span>Wait! Your Call Is <span class="accent">NOT Confirmed</span> Yet</span></h1>
+    <img class="brand-logo" src="/assets/site/jeanfx-logo.webp" width="900" height="315" alt="JeanFX Trading">
+    <h1>🎁 Show Up To Your Call To Be Entered To <span class="accent">Win A FREE Eval Account</span></h1>
+    <p class="call-time" id="call-time">Your call is booked. The winners are picked live on the call, so make sure you show up.</p>
+    <div class="wheel-box">
+      <div class="wheel-pointer" aria-hidden="true">▼</div>
+      <div class="wheel" id="wheel" aria-hidden="true">
+        <span style="--i:0">FREE EVAL</span><span style="--i:1">ENTERED</span><span style="--i:2">FREE EVAL</span><span style="--i:3">ENTERED</span>
+        <span style="--i:4">FREE EVAL</span><span style="--i:5">ENTERED</span><span style="--i:6">FREE EVAL</span><span style="--i:7">ENTERED</span>
+      </div>
+      <button type="button" class="btn" id="spin">Spin To Confirm Your Entry <span>→</span></button>
+      <p class="wheel-result" id="wheel-result" hidden>✅ You're entered! Show up to your call to find out if you won.</p>
+    </div>
 
     <h2 class="step-h"><b>Step #1 of 3:</b> Watch This Video</h2>
     <!-- The thank-you video is 4:3; the box takes the real shape once it loads. -->

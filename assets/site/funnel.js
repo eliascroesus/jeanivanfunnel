@@ -397,7 +397,8 @@ if (PAGE === "apply") {
 
   form.innerHTML = steps.map((q, i) => {
     const id = "q-" + q.key, count = "";
-    const ok = `<div class="q__actions"><button type="button" class="q__ok">OK <span aria-hidden="true">→</span></button><span class="q__hint">press Enter ↵</span></div>`;
+    const okText = i === steps.length - 1 ? "🎁 Enter Me In The Giveaway" : "OK";
+    const ok = `<div class="q__actions"><button type="button" class="q__ok${i === steps.length - 1 ? " q__ok--big" : ""}">${okText} <span aria-hidden="true">→</span></button><span class="q__hint">press Enter ↵</span></div>`;
     const field = q.type === "choice"
       ? `<div class="q__opts" role="radiogroup" aria-labelledby="${id}-t">${q.options.map((o, k) =>
           `<label class="q__opt"><input type="radio" name="${q.key}" value="${esc(o)}"><span class="q__key">${String.fromCharCode(65 + k)}</span><span>${esc(o)}</span></label>`).join("")}</div>`
@@ -646,6 +647,20 @@ addEventListener("message", e => {
 /* /booked                                                          */
 /* ======================================================================= */
 if (PAGE === "booked") {
+  // Giveaway: the call time when we know it, and the spin-the-wheel entry.
+  {
+    const b = store.get("booking") || {};
+    if (b.start) {
+      const t = new Date(b.start);
+      if (!isNaN(t)) $("#call-time").innerHTML = "Your call is on <b>" + esc(t.toLocaleString([], { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })) + "</b>. The winners are picked live on the call, so make sure you show up.";
+    }
+    const wheel = $("#wheel"), spin = $("#spin");
+    spin?.addEventListener("click", () => {
+      spin.disabled = true;
+      wheel.style.transform = "rotate(" + (360 * 6 + 45) + "deg)";   // lands on ENTERED
+      setTimeout(() => { $("#wheel-result").hidden = false; spin.hidden = true; analytics.once("s:wheel", { now: true }); }, 4200);
+    }, { once: true });
+  }
   {
     const b = store.get("booking") || {};
     if (lead.email && !b.sent && !(b.bookedAt && Date.now() - b.bookedAt < 6e5 && b.fromPage)) {
