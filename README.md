@@ -1,7 +1,7 @@
 # Jean Ivan funnel
 
 Trading funnel for jeanfxtrading.com. The site has only these pages: the funnel (`/discord`, `/apply`, `/apply-2`,
-`/booked`), the booking page for DMs (`/booking`), the legal pages (`/privacy`, `/terms`, `/disclaimer`) and the
+`/booked`), the booking page for DMs (`/booking`), the legal pages (`/privacy`, `/terms`; old `/disclaimer` links go to `/terms`) and the
 `/admin` dashboard.
 
 **The funnel** (black and gold). Each page is the `index.html` in its own folder. They share
@@ -30,7 +30,7 @@ when the calendar's booking message includes their email (GoHighLevel has the bo
 link in **/admin → Tracked links → "DM setters: booking page"**: it goes to `/booking?ref=dm-booking`.
 
 Every page ends with the same footer as the Ricky funnel: links to the **Privacy Policy** (`/privacy`), **Terms of
-Service** (`/terms`) and **Earnings & Risk Disclaimer** (`/disclaimer`), a Contact link (jean@fx.jeanfxtrading.com),
+Service** (`/terms`), the results and risk disclaimer, the SMS consent wording,
 the earnings and trading-risk disclaimer, and the "not part of Facebook / Instagram / Meta" line. The three legal
 pages are in `privacy/`, `terms/` and `disclaimer/` (styled by `assets/legal.css`); they're Ricky's pages rewritten
 for Jean and trading, with the trading-specific parts added (trading risk, prop firm payouts aren't profit, the
