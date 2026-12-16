@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Booked | Jean FX Trading</title>
+<meta name="description" content="Your call with Jean is booked. Watch the video and confirm your call.">
+<link rel="canonical" href="https://jeanfxtrading.com/v2/booked">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/site/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Connect to Vimeo early so the video starts sooner -->
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="dns-prefetch" href="https://vimeo.com">
+<link rel="stylesheet" href="/v2/assets/style.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-page="booked" data-theme="light">
+
+<div class="gbar"><span class="dot"></span><span><b>614 people</b> trading with Jean right now</span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="warn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2z"/><path d="M12 9v5m0 3v.5" stroke="#050b18" stroke-width="2.4" stroke-linecap="round"/></svg><span>Wait! Your Call Is <span class="accent">NOT Confirmed</span> Yet</span></h1>
+
+    <h2 class="step-h"><b>Step #1 of 3:</b> Watch This Video From Jean</h2>
+    <div class="vslframe" id="next-steps" style="aspect-ratio: 16 / 9; max-width: 860px">
+      <div class="vph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="vtxt">Loading video…</span></div>
+    </div>
+
+    <h2 class="step-h step-h--gap"><b>Step #2 of 3:</b> Confirm Your Call Now</h2>
+    <!-- Three things to do now. The calendar links are filled in by the script (with the call time when the calendar sent it). -->
+    <div class="csteps">
+      <article class="cstep">
+        <span class="cstep__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        <h3><b>Step 1:</b> Confirm Your Appointment</h3>
+        <p>Go to your email and reply <b>"Yes"</b> or <b>"Ready"</b> to confirm.</p>
+      </article>
+      <article class="cstep">
+        <span class="cstep__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c4.97 0 9 3.13 9 7s-4.03 7-9 7c-1.1 0-2.15-.15-3.12-.43L4 19.5l1.4-3.6C3.9 14.6 3 12.9 3 11c0-3.87 4.03-7 9-7z"/><path d="M8 10h8M8 13h5"/></svg></span>
+        <h3><b>Step 2:</b> Check Your Messages</h3>
+        <p>Open iMessage or WhatsApp and reply to the text we'll send you shortly.</p>
+      </article>
+      <article class="cstep">
+        <span class="cstep__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span>
+        <h3><b>Step 3:</b> Add It To Your Calendar</h3>
+        <p id="addcal-hint">Tap an icon below to add the call to your calendar.</p>
+        <div class="addcal">
+          <a class="addcal__btn" id="addcal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="23" rx="3.5" fill="#fff" stroke="#4285f4" stroke-width="2"/><path d="M4 8.5A3.5 3.5 0 0 1 7.5 5h17A3.5 3.5 0 0 1 28 8.5V11H4z" fill="#4285f4"/><path d="M10 15h3M10 19h3M10 23h3M15 15h3M15 19h3M15 23h3M20 15h3M20 19h3" stroke="#34a853" stroke-width="2"/><path d="M20 23h3" stroke="#ea4335" stroke-width="2"/><path d="M10 3v4M22 3v4" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round"/></svg><span>Google</span></a>
+          <a class="addcal__btn" id="addcal-apple" href="#" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5.5" fill="#fff" stroke="#d1d1d6" stroke-width="1.5"/><path d="M4 9.5A5.5 5.5 0 0 1 9.5 4h13A5.5 5.5 0 0 1 28 9.5V11H4z" fill="#ff3b30"/><path d="M9.5 15.5h2.5M14.75 15.5h2.5M20 15.5h2.5M9.5 19.5h2.5M14.75 19.5h2.5M20 19.5h2.5M9.5 23.5h2.5M14.75 23.5h2.5" stroke="#3a3a3c" stroke-width="2.2"/><path d="M20 23.5h2.5" stroke="#ff3b30" stroke-width="2.2"/></svg><span>Apple</span></a>
+          <a class="addcal__btn" id="addcal-outlook" href="https://outlook.live.com/calendar/0/deeplink/compose" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="6" width="17" height="20" rx="2" fill="#28a8ea"/><path d="M15 12h11M15 16h11M15 20h7" stroke="#fff" stroke-width="1.6"/><rect x="3" y="9" width="14" height="14" rx="2" fill="#0364b8"/><ellipse cx="10" cy="16" rx="3.3" ry="4" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Outlook</span></a>
+        </div>
+      </article>
+    </div>
+    <p class="confirm-note">Can't find the email? <b>Check Spam and Promotions.</b></p>
+
+    <h2 class="step-h step-h--gap"><b>Step #3 of 3:</b> Watch The FAQs</h2>
+    <div class="vid-grid" id="faq-videos"></div>
+  </div>
+</header>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="kicker">Student results</div>
+    <h2>Results From The <span class="accent">JFX Community</span></h2>
+    <div class="results-grid">
+      <a class="result" href="/assets/jean-ivan/proof/community-01-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-01.webp" width="800" height="589" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-02-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-02.webp" width="800" height="557" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-03-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-03.webp" width="800" height="405" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-04-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-04.webp" width="800" height="737" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-05-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-05.webp" width="652" height="958" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-06-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-06.webp" width="800" height="925" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-07-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-07.webp" width="800" height="587" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-08-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-08.webp" width="800" height="614" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-09-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-09.webp" width="800" height="479" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-10-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-10.webp" width="800" height="670" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-11-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-11.webp" width="800" height="393" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-12-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-12.webp" width="526" height="838" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-13-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-13.webp" width="800" height="641" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-14-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-14.webp" width="800" height="751" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-15-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-15.webp" width="800" height="480" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-16-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-16.webp" width="800" height="415" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-17-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-17.webp" width="570" height="880" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-18-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-18.webp" width="800" height="432" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-19-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-19.webp" width="800" height="614" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-20-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-20.webp" width="800" height="690" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-21-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-21.webp" width="800" height="536" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-22-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-22.webp" width="800" height="768" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-23-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-23.webp" width="800" height="347" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-24-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-24.webp" width="618" height="874" alt="Student result"></a>
+      <a class="result" href="/assets/jean-ivan/proof/community-25-full.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/assets/jean-ivan/proof/community-25.webp" width="800" height="410" alt="Student result"></a>
+    </div>
+    <p class="results-note">Individual results. Not typical and not a promise of what you will earn.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="/assets/site/jfx-logo.png" width="28" height="28" loading="lazy" alt="">JeanFX Trading</div>
+    <nav class="foot-nav"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav>
+    <p>Jean, Jean FX Trading LLC and all individuals affiliated with this business assume no responsibility for the outcome or results of your trading or of our services, and do not guarantee any specific results. Your results depend, among other things, on the time you put in, your experience, the money you have available, market conditions and how you apply the education, strategies and support you receive. All content, materials and other features are for educational purposes only.</p>
+    <p>We cannot give any guarantees, either express or implied, about results or earning money with the ideas, information, tools and strategies we share. Any testimonials and results shown are from real people and describe their own personal and individual experiences. They are not typical results, may not reflect costs such as evaluation, reset and platform fees, and will not be specific to your circumstances or the actions you choose to take. Past performance is not indicative of future results.</p>
+    <p><b>Risk disclosure:</b> Trading futures, forex, stocks and other financial instruments involves substantial risk of loss and is not suitable for everyone. Most people who trade lose money, and most people who take prop firm evaluations do not pass them or receive a payout. Only trade with money you can afford to lose. Nothing on this site is financial, investment, legal or tax advice, and we are not a broker, adviser or prop firm. Our services are intended for people aged 18 and over.</p>
+    <p>By submitting a form on this site you agree to receive emails, calls and text messages (including automated messages) from JeanFX Trading about your free access and our programs. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
+    <p><b>Not Google, Meta or TikTok:</b> This site is not a part of the Google or YouTube website, Google LLC, the Facebook, Instagram or Meta website, or Meta Platforms, Inc., nor is it a part of TikTok or ByteDance Ltd. Additionally, this site is NOT endorsed by Google, Meta or TikTok in any way. Facebook and Instagram are trademarks of Meta Platforms, Inc. YouTube is a trademark of Google LLC.</p>
+    <p>© 2026 Jean FX Trading LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script defer src="/assets/vimeo-player.min.js"></script>
+<script defer src="/assets/track.js"></script>
+<script defer src="/v2/assets/phone-lib.js"></script>
+<script defer src="/v2/assets/lead-form.js"></script>
+<script defer src="/assets/call-calendar.js"></script>
+<script defer src="/v2/assets/funnel.js"></script>
+</body>
+</html>
