@@ -3,55 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Discord | Jean FX Trading</title>
-<meta name="description" content="Learn Smart Money Concepts (SMC) with 614 traders in Jean's free Discord. Free to join.">
+<title>Apply | Jean Ivan</title>
+<meta name="description" content="The real reason you keep losing funded accounts, and how Jean Ivan fixed it. Apply for the 1-1 JFX Elite Mentorship.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jeanfxtrading.com/v2/discord">
-<link rel="canonical" href="https://jeanfxtrading.com/v2/discord">
+<meta property="og:url" content="https://jeanfxtrading.com/apply">
+<link rel="canonical" href="https://jeanfxtrading.com/apply">
 <meta property="og:title" content="Join The Free JFX Trading Discord">
 <meta property="og:description" content="Learn Smart Money Concepts (SMC) with 614 traders in Jean's free Discord community.">
 <meta property="og:image" content="https://jeanfxtrading.com/og-jfx-discord.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Join the free JFX Trading Discord">
+<meta property="og:image:alt" content="Join the free JFX Trading Discord: learn Smart Money Concepts with 614 traders">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/site/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="dns-prefetch" href="https://script.google.com">
-<link rel="stylesheet" href="/v2/assets/style.css">
-<meta name="robots" content="noindex">
+<!-- Connect to Vimeo early so the video starts sooner -->
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="stylesheet" href="/assets/site/style.css">
 </head>
-<body data-page="discord" data-theme="light">
+<body data-page="apply" class="theme-lime">
 
 <div class="gbar"><span class="dot"></span><span><b>614 people</b> trading with Jean right now</span></div>
 
 <header class="hero">
   <div class="wrap">
-        <h1>Join The <span class="accent">FREE Discord</span> &amp; Learn The <span class="accent">Trading Strategy</span> I Use</h1>
+    <h1>I'm Taking On <span class="accent">5 More Traders</span> To Personally Help Get <span class="accent">Funded</span> &amp; Collect Their <span class="accent">First Payout</span></h1>
+    <h2 class="step-h"><b>Step #1:</b> Watch How My Strategy Works &amp; <span class="accent">See If You Qualify</span></h2>
+    <div class="vslframe" id="vsl">
+      <div class="vph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="vtxt">Loading video…</span></div>
+    </div>
 
-    <form class="form-card" id="optin-form" novalidate>
-      <h2>Join The <span class="hl">FREE</span> Discord</h2>
-      <ul class="perks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Free weekly giveaways</b> for members, like free eval accounts</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Trade alongside the <b>614 traders</b> already in there</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>100% free.</b> Your invite goes to your email + SMS</span></li>
-      </ul>
-      <div class="field">
-        <input class="input" name="name" autocomplete="name" placeholder="Full name*" aria-label="Full name" required>
+    <h2 class="step-h step-h--gap" id="book">👇 <b>Step #2:</b> Apply &amp; Get Entered To <span class="accent">Win 1 Of 3 FREE Eval Accounts</span> 👇</h2>
+    <p class="giveaway-note">🎁 Finish the application and book your call to be entered. The 3 winners are picked live on the calls.</p>
+    <div class="book-panel">
+      <div class="quiz" id="quiz">
+        <div class="quiz__bar" aria-hidden="true"><span id="quiz-bar"></span></div>
+        <form class="quiz__form" id="quiz-form" novalidate></form>
+        <div class="quiz__nav" id="quiz-nav"><button type="button" class="quiz__back" id="quiz-back">↑ Back</button></div>
       </div>
-      <div class="field phone">
-        <select class="select" name="cc" aria-label="Country code"></select>
-        <input class="input" name="phone" type="tel" autocomplete="tel-national" placeholder="Phone*" aria-label="Phone" required>
+      <!-- Once the last answer is in: the calendar, or the free Discord for answers that don't qualify -->
+      <div class="cal" id="cal">
+        <p class="cal__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Application done. Last step: pick a time for your call.</p>
+        <div class="cal__frame" id="cal-frame"></div>
       </div>
-      <div class="field">
-        <input class="input" name="email" type="email" autocomplete="email" placeholder="Email*" aria-label="Email" required>
+      <div class="nq" id="nq" hidden>
+        <h3>Unfortunately, You <span class="hl">Don't Qualify</span> For The 1-1 JFX Elite Mentorship Right Now</h3>
+        <p>But don't worry: join the free Discord and <b>I'll teach you there every week.</b></p>
+        <a class="btn" id="nq-discord" href="#">Join The FREE Discord <span>→</span></a>
       </div>
-      <p class="error" id="optin-error" role="alert" hidden></p>
-      <button class="btn btn--block" type="submit">Send Me The Invite <span>→</span></button>
-      <p class="form-note">By submitting, you agree to receive emails, calls and texts (incl. automated) from JeanFX Trading about your free access and our programs. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. 18+ only.<br><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></p>
-    </form>
-    <div class="trust"><span>Smart Money Concepts (SMC)</span><span>Prop firm trading</span><span>Taught by Jean</span></div>
+    </div>
   </div>
 </header>
 
@@ -103,11 +106,12 @@
   </div>
 </footer>
 
-<div class="sticky-cta" id="sticky-cta" data-hide="#optin-form"><a class="btn" href="#optin-form">Join The FREE Discord <span>→</span></a></div>
+<div class="sticky-cta" id="sticky-cta" data-hide=".book-panel"><a class="btn" href="#book">Apply For The Mentorship <span>→</span></a></div>
 
+<script defer src="/assets/vimeo-player.min.js"></script>
 <script defer src="/assets/track.js"></script>
-<script defer src="/v2/assets/phone-lib.js"></script>
-<script defer src="/v2/assets/lead-form.js"></script>
-<script defer src="/v2/assets/funnel.js"></script>
+<script defer src="/assets/lead-form.js"></script>
+<script defer src="/assets/call-calendar.js"></script>
+<script defer src="/assets/site/funnel.js"></script>
 </body>
 </html>

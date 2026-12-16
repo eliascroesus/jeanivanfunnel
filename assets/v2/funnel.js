@@ -7,8 +7,8 @@ const CONFIG = {
   leadSheetUrl: "https://script.google.com/macros/s/AKfycbz5Kit_1dN9WRHCtjC8Idq49u2c5Rr9KMBf1MVEqUjxsxbIX2DWplN-WWwAhCSNyPob/exec",
   // The sheet's Version column: these pages show up as "V2".
   versions: { apply: "V2", apply2: "V2", booking: "DM Booking", discord2: "V2" },
-  abSplitApply: 1,   // no A/B test: everyone goes to /v2/apply
-  pages: { discord: "/v2/discord", apply: "/v2/apply", apply2: "/v2/apply", booked: "/v2/booked" },
+  abSplitApply: 1,   // no A/B test: everyone goes to /apply
+  pages: { discord: "/discord", apply: "/apply", apply2: "/apply", booked: "/booked" },
   videos: {
     vsl: "https://player.vimeo.com/video/1242132867",
     nextSteps: "https://player.vimeo.com/video/1243210921",

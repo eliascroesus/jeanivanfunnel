@@ -18,7 +18,8 @@
     { "source": "/not-qualified", "destination": "/discord", "permanent": false },
     { "source": "/apply-2", "destination": "/apply", "permanent": false },
     { "source": "/disclaimer", "destination": "/terms", "permanent": false },
-    { "source": "/v2", "destination": "/v2/discord", "permanent": false },
+    { "source": "/v2", "destination": "/discord", "permanent": false },
+    { "source": "/v2/:page", "destination": "/:page", "permanent": false },
     { "source": "/old", "destination": "/discord", "permanent": false },
     { "source": "/old/(.*)", "destination": "/discord", "permanent": false },
     { "source": "/redesign/(.*)", "destination": "/$1", "permanent": false }
