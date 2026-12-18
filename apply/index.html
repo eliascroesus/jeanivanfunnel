@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://f.vimeocdn.com">
 <link rel="stylesheet" href="/assets/v2/style.css">
 </head>
-<body data-page="apply" data-theme="light">
+<body data-page="applyform" data-theme="light">
 
 <header class="hero">
   <div class="wrap">
@@ -41,22 +41,69 @@
     </div>
 
     <h2 class="step-h step-h--gap" id="book">👇 <b>Apply Now:</b> Only <span class="accent" data-spots-left>5</span> Spots Left For 2026 👇</h2>
-    <div class="book-panel">
-      <div class="quiz" id="quiz">
-        <div class="quiz__bar" aria-hidden="true"><span id="quiz-bar"></span></div>
-        <form class="quiz__form" id="quiz-form" novalidate></form>
-        <div class="quiz__nav" id="quiz-nav"><button type="button" class="quiz__back" id="quiz-back">↑ Back</button></div>
+    <section class="booker" aria-label="Strategy call application">
+      <div class="booker__steps">
+        <span class="on" id="st-form"><i>1</i>Fill out the form</span>
+        <span id="st-book"><i>2</i>Book your call</span>
       </div>
-      <div class="cal" id="cal">
-        <p class="cal__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Application done. Last step: pick a time for your call.</p>
-        <div class="cal__frame" id="cal-frame"></div>
+      <div class="booker__body" id="booker-body">
+        <form class="booker__form" id="apply-form" novalidate>
+          <h3>Book Your Free Strategy Call</h3>
+          <div class="field">
+            <label for="a-name">Full name&nbsp;<span class="req">*</span></label>
+            <input class="input" id="a-name" name="name" autocomplete="name" placeholder="Full name" required>
+          </div>
+          <div class="field">
+            <label for="a-email">Email&nbsp;<span class="req">*</span></label>
+            <input class="input" id="a-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field">
+            <label for="a-phone">Phone number&nbsp;<span class="req">*</span></label>
+            <div class="phone">
+              <select class="select" name="cc" aria-label="Country code"></select>
+              <input class="input" id="a-phone" name="phone" type="tel" autocomplete="tel-national" placeholder="Phone" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="a-exp">How long have you been trading?&nbsp;<span class="req">*</span></label>
+            <select class="select" id="a-exp" name="experience" required>
+              <option value="">Select</option>
+              <option>Haven't started yet</option>
+              <option>Less than 6 months</option>
+              <option>6 – 12 months</option>
+              <option>1 – 3 years</option>
+              <option>3+ years</option>
+            </select>
+          </div>
+          <div class="field" id="invest-field" hidden>
+            <label for="a-invest">How much do you have to trade with and to spend on funded accounts?&nbsp;<span class="req">*</span></label>
+            <select class="select" id="a-invest" name="investment" required>
+              <option value="">Select</option>
+              <option>Under $400</option>
+              <option>$400 – $1,000</option>
+              <option>$1,000 – $3,000</option>
+              <option>$3,000 – $5,000</option>
+              <option>$5,000+</option>
+            </select>
+          </div>
+        </form>
+        <div class="booker__cal is-locked" id="booker-cal">
+          <div class="cal__frame" id="cal-frame" inert></div>
+          <div class="cal__lock" id="cal-lock">
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <strong>Please fill out the form first</strong>
+              <span>Then pick a time that works for you.</span>
+            </p>
+          </div>
+        </div>
       </div>
       <div class="nq" id="nq" hidden>
         <h3>Unfortunately, You <span class="hl">Don't Qualify</span> For The 1-1 JFX Elite Mentorship Right Now</h3>
         <p>But don't worry: join the free Discord and <b>learn with 614 other traders there.</b></p>
         <a class="btn" id="nq-discord" href="#">Join The FREE Discord <span>→</span></a>
       </div>
-    </div>
+    </section>
   </div>
 </header>
 
@@ -73,7 +120,7 @@
   </div>
 </footer>
 
-<div class="sticky-cta" id="sticky-cta" data-hide=".book-panel"><a class="btn" href="#book">Apply For The Mentorship <span>→</span></a></div>
+<div class="sticky-cta" id="sticky-cta" data-hide=".booker"><a class="btn" href="#book">Apply For The Mentorship <span>→</span></a></div>
 
 <script defer src="/assets/vimeo-player.min.js"></script>
 <script defer src="/assets/track.js"></script>
