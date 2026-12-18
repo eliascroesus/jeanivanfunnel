@@ -6,7 +6,7 @@
 const CONFIG = {
   leadSheetUrl: "https://script.google.com/macros/s/AKfycbz5Kit_1dN9WRHCtjC8Idq49u2c5Rr9KMBf1MVEqUjxsxbIX2DWplN-WWwAhCSNyPob/exec",
   // The sheet's Version column: these pages show up as "V2".
-  versions: { apply: "V2", apply2: "V2", booking: "DM Booking", discord2: "V2" },
+  versions: { applyform: "V2 Form", apply: "V2", apply2: "V2", booking: "DM Booking", discord2: "V2" },
   abSplitApply: 1,   // no A/B test: everyone goes to /apply
   pages: { discord: "/discord", apply: "/apply", apply2: "/apply", booked: "/booked" },
   videos: {
@@ -424,7 +424,7 @@ if (PAGE === "discord") {
 /* ======================================================================= */
 /* /apply: VSL, then the application, then the calendar            */
 /* ======================================================================= */
-if (PAGE === "apply" || PAGE === "apply2") {
+if (PAGE === "apply" || PAGE === "apply2" || PAGE === "applyform") {
   // They just joined: a short burst of blue confetti, once.
   try { if (sessionStorage.getItem("jeanivan_just_joined")) { sessionStorage.removeItem("jeanivan_just_joined"); confetti(); } } catch {}
   mountVideo($("#vsl"), CONFIG.videos.vsl, { autoplay: true, title: "Watch this first", name: "vsl" });
@@ -625,6 +625,62 @@ if (PAGE === "apply2") {
   update();
 }
 
+/* ======================================================================= */
+/* /apply (form version): a short form beside a locked calendar (iClose style) */
+/* ======================================================================= */
+// Name, email, phone and trading experience; "how much to trade with" appears once experience is answered.
+// The calendar sits blurred beside the form and unlocks when everything is in (and they qualify).
+const FORM_DISQUALIFY = ["Under $400"];
+if (PAGE === "applyform") {
+  const form = $("#apply-form"), cal = $("#booker-cal"), frameBox = $("#cal-frame"), investBox = $("#invest-field");
+  const phone = phoneField(form.cc, form.phone);
+  const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+  const tidy = n => n.trim().replace(/\s+/g, " ").replace(/(^|\s)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
+  if (lead.name) form.elements.name.value = lead.name;
+  if (lead.email) form.elements.email.value = lead.email;
+  if (lead.phoneNational || lead.phone) { form.phone.value = lead.phoneNational || lead.phone; phone.check(true); }
+  form.elements.name.addEventListener("blur", () => { form.elements.name.value = tidy(form.elements.name.value); });
+  let optinSent = false, sent = "", timer = null, wasOpen = false;
+  const contact = () => {
+    const name = tidy(form.elements.name.value), email = form.elements.email.value.trim(), p = phone.check(false);
+    return name.length > 1 && emailOk(email) && p && p.ok ? { name, email, phone: p.e164, country: p.country, phoneNational: form.phone.value.trim() } : null;
+  };
+  const update = () => {
+    const exp = form.elements.experience.value, inv = form.elements.investment.value;
+    if (exp && investBox.hidden) { investBox.hidden = false; investBox.classList.add("reveal"); }
+    if (exp) { analytics.once("s:apply_start"); analytics.once("q:form:experience"); }
+    if (inv) analytics.once("q:form:investment");
+    const c = contact();
+    if (c && (!optinSent || c.email !== lead.email)) {
+      const fresh = !optinSent && !(lead.email === c.email && lead.phone === c.phone);
+      optinSent = true; lead = { ...lead, ...c }; store.set("lead", lead);
+      if (fresh) { analytics.once("s:optin", { now: true }); sendLead({ name: c.name, email: c.email, phone: c.phone, country: c.country }, "optin"); }
+      initCalendar();
+    }
+    const done = !!(c && exp && inv), out = done && FORM_DISQUALIFY.includes(inv), open = done && !out;
+    cal.classList.toggle("is-locked", !open);
+    frameBox.inert = !open;
+    $("#cal-lock").hidden = open;
+    $("#st-form").classList.toggle("on", !open);
+    $("#st-book").classList.toggle("on", open);
+    if (open && !wasOpen && matchMedia("(max-width: 860px)").matches) cal.scrollIntoView({ behavior: "smooth", block: "start" });
+    wasOpen = open;
+    clearTimeout(timer);
+    if (!done) return;
+    timer = setTimeout(() => {
+      const data = { name: lead.name, email: lead.email, experience: exp, investment: inv, stage: out ? "not_qualified" : "applied" }, key = JSON.stringify(data);
+      if (key !== sent) { sent = key; sendLead(data, "application"); }
+      analytics.once(out ? "s:not_qualified" : "s:applied", { now: true });
+      if (out) { $("#booker-body").hidden = true; $(".booker__steps").hidden = true; $("#nq").hidden = false; }
+    }, 1200);
+  };
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", e => e.preventDefault());
+  calendarSoon(form);   // loads behind the blur, so it looks like a calendar and is ready once the form is done
+  update();
+}
+
 /* ---------- GoHighLevel calendar ---------- */
 // The calendar is the heaviest thing on the page, so the video goes first: it loads once the page has finished
 // loading (plus a moment), or as soon as they touch the form, whichever comes first. Only ever once.
@@ -771,7 +827,7 @@ if (PAGE === "booking") initCalendar();
 let bookingSent = false;
 addEventListener("message", e => {
   if (/[?&]debug\b/.test(location.search)) console.log("[calendar message]", e.origin, e.data);   // add ?debug to the link to see them
-  if (!["apply", "apply2", "booking", "discord2"].includes(PAGE) || bookingSent) return;
+  if (!["apply", "apply2", "applyform", "booking", "discord2"].includes(PAGE) || bookingSent) return;
   let fromCal = false;
   let fromGhl = false;
   try { fromCal = /(^|\.)neetocal\.com$/.test(new URL(e.origin).hostname); } catch {}
