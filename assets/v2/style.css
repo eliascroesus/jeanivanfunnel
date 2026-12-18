@@ -875,3 +875,10 @@ body[data-theme="light"] .vp__big, body[data-theme="light"] .vp__replay i { back
   body[data-page="apply"] .quiz__form { padding: 22px 14px 20px; min-height: 280px; }
 }
 @media (max-width: 560px) { body[data-page="apply"] .cta-chips { display: none; } }
+@media (max-width: 560px) {
+  body[data-page="apply"] .hero { padding-top: 24px; }
+  body[data-page="apply"] .spots-pill { margin-bottom: 18px; }
+  body[data-page="apply"] .callout { margin-bottom: 10px; }
+  body[data-page="apply"] .hero h1 { font-size: min(23px, 5.5vw); white-space: nowrap; margin-bottom: 22px; }
+  body[data-page="apply"] .hero h1 br { display: none; }
+}
