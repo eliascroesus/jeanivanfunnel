@@ -874,3 +874,4 @@ body[data-theme="light"] .vp__big, body[data-theme="light"] .vp__replay i { back
   body[data-page="apply"] .book-panel { padding: 4px; }
   body[data-page="apply"] .quiz__form { padding: 22px 14px 20px; min-height: 280px; }
 }
+@media (max-width: 560px) { body[data-page="apply"] .cta-chips { display: none; } }
