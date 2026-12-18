@@ -19,7 +19,7 @@ const CONFIG = {
     ["Can I Do This With A Full-Time Job?", "https://player.vimeo.com/video/1243211356", "faqTime"],
     ["How Much Money Do I Need To Start Trading?", "https://player.vimeo.com/video/1243211358", "faqMoney"],
   ],
-  // /apply uses this GoHighLevel calendar; /booking still uses NeetoCal below.
+  // /apply and /booking use this GoHighLevel calendar (NeetoCal below is only a fallback if it is removed).
   ghlCalendarUrl: "https://api.leadconnectorhq.com/widget/booking/bLip2FoEsyRWA3ofTXG8",
   neetoCal: { id: "6e1977d5-4cb1-403d-b188-0fb419c56572", organization: "uncapped", slug: "jean-strategy-call" },
   discordUrl: "https://discord.gg/5qGhKE6A5j",
@@ -641,7 +641,7 @@ function initCalendar() {
   // Loaded once per person (again only if their email changes). /booking loads it for anyone, filled in if we know them.
   const who = lead.email || "";
   if (!frame || (frame.dataset.loaded && frame.dataset.for === who)) return;
-  if (PAGE !== "booking" && CONFIG.ghlCalendarUrl) {
+  if (CONFIG.ghlCalendarUrl) {
     frame.dataset.for = who; frame.dataset.loaded = "1";
     const [first, ...rest] = (lead.name || "").trim().split(/\s+/);
     const u = new URL(CONFIG.ghlCalendarUrl);
