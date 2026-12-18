@@ -19,6 +19,8 @@ const CONFIG = {
     ["Can I Do This With A Full-Time Job?", "https://player.vimeo.com/video/1243211356", "faqTime"],
     ["How Much Money Do I Need To Start Trading?", "https://player.vimeo.com/video/1243211358", "faqMoney"],
   ],
+  // /apply uses this GoHighLevel calendar; /booking still uses NeetoCal below.
+  ghlCalendarUrl: "https://api.leadconnectorhq.com/widget/booking/bLip2FoEsyRWA3ofTXG8",
   neetoCal: { id: "6e1977d5-4cb1-403d-b188-0fb419c56572", organization: "uncapped", slug: "jean-strategy-call" },
   discordUrl: "https://discord.gg/5qGhKE6A5j",
   disqualify: ["Under $500", "I want to, but don't have the resources to fund my goals"],
@@ -638,7 +640,18 @@ function initCalendar() {
   const frame = $("#cal-frame");
   // Loaded once per person (again only if their email changes). /booking loads it for anyone, filled in if we know them.
   const who = lead.email || "";
-  if (!frame || !CONFIG.neetoCal || (frame.dataset.loaded && frame.dataset.for === who)) return;
+  if (!frame || (frame.dataset.loaded && frame.dataset.for === who)) return;
+  if (PAGE !== "booking" && CONFIG.ghlCalendarUrl) {
+    frame.dataset.for = who; frame.dataset.loaded = "1";
+    const [first, ...rest] = (lead.name || "").trim().split(/\s+/);
+    const u = new URL(CONFIG.ghlCalendarUrl);
+    // The calendar fills its booking form from these. Its form needs a last name, so a one-word name gets "-".
+    Object.entries({ first_name: first, last_name: rest.join(" ") || (first ? "-" : ""), name: lead.name, email: lead.email, phone: (lead.phone || "").replace(/[^\d+]/g, "") })
+      .forEach(([k, v]) => { if (v) u.searchParams.set(k, v); });
+    frame.innerHTML = `<iframe src="${esc(u.href)}" title="Book your call" allow="payment" scrolling="yes" id="bLip2FoEsyRWA3ofTXG8_1797621805418"></iframe>`;
+    return;
+  }
+  if (!CONFIG.neetoCal) return;
   frame.dataset.for = who; frame.dataset.loaded = "1";
   frame.innerHTML = '<div id="neeto-cal" style="width:100%"></div>';
   window.neetoCal = window.neetoCal || { embed: function () { (neetoCal.q = neetoCal.q || []).push(arguments); } };
@@ -760,11 +773,15 @@ addEventListener("message", e => {
   if (/[?&]debug\b/.test(location.search)) console.log("[calendar message]", e.origin, e.data);   // add ?debug to the link to see them
   if (!["apply", "apply2", "booking", "discord2"].includes(PAGE) || bookingSent) return;
   let fromCal = false;
+  let fromGhl = false;
   try { fromCal = /(^|\.)neetocal\.com$/.test(new URL(e.origin).hostname); } catch {}
+  try { fromGhl = /(^|\.)(leadconnectorhq\.com|msgsndr\.com)$/.test(new URL(e.origin).hostname); } catch {}
   let text = "";
   try { text = typeof e.data === "string" ? e.data : JSON.stringify(e.data); } catch {}
-  // NeetoCal tells the page when a meeting is booked; anything that looks like "booked/scheduled/confirmed" counts.
-  if (!fromCal || !/(book|schedul|confirm)(ed|ing[_-]?(complete|success|confirmed))|meeting[_-]?(created|scheduled|booked)/i.test(text)) return;
+  // GoHighLevel sends ["msgsndr-booking-complete", …]; NeetoCal sends something like "booked/scheduled/confirmed".
+  const booked = (fromGhl && /booking-complete/i.test(text)) ||
+    (fromCal && /(book|schedul|confirm)(ed|ing[_-]?(complete|success|confirmed))|meeting[_-]?(created|scheduled|booked)/i.test(text));
+  if (!booked) return;
   bookingSent = true;
   analytics.once("s:booked", { now: true });
   // On /booking we may not know them yet: take their details from the calendar's message when it has them.
