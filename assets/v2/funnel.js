@@ -638,7 +638,20 @@ if (PAGE === "applyform") {
   const tidy = n => n.trim().replace(/\s+/g, " ").replace(/(^|\s)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
   if (lead.name) form.elements.name.value = lead.name;
   if (lead.email) form.elements.email.value = lead.email;
-  if (lead.phoneNational || lead.phone) { form.phone.value = lead.phoneNational || lead.phone; phone.check(true); }
+  // Their number from /discord, in full (+46…), so the country code comes along with it.
+  if (lead.phone || lead.phoneNational) {
+    if (lead.country) phone.pick(lead.country);
+    form.phone.value = /^\+/.test(lead.phone || "") ? lead.phone : (lead.phoneNational || lead.phone);
+    phone.check(true);
+  }
+  const phoneErr = $("#phone-err"), lockText = $("#cal-lock strong");
+  const showPhoneErr = () => {
+    const raw = form.phone.value.trim(), p = raw ? phone.check(false) : null;
+    const msg = raw && !(p && p.ok) ? phone.problem(p) + " Check the country code too." : "";
+    phoneErr.textContent = msg; phoneErr.hidden = !msg;
+  };
+  form.phone.addEventListener("blur", showPhoneErr);
+  form.cc.addEventListener("change", showPhoneErr);
   form.elements.name.addEventListener("blur", () => { form.elements.name.value = tidy(form.elements.name.value); });
   let optinSent = false, sent = "", timer = null, wasOpen = false;
   const contact = () => {
@@ -658,6 +671,10 @@ if (PAGE === "applyform") {
       initCalendar();
     }
     const done = !!(c && exp && inv), out = done && FORM_DISQUALIFY.includes(inv), open = done && !out;
+    if (!phoneErr.hidden) showPhoneErr();
+    const phoneWrong = !c && form.elements.name.value.trim() && emailOk(form.elements.email.value.trim()) && form.phone.value.trim() && exp && inv;
+    lockText.textContent = phoneWrong ? "Please check your phone number" : "Please fill out the form first";
+    if (phoneWrong) showPhoneErr();
     cal.classList.toggle("is-locked", !open);
     frameBox.inert = !open;
     $("#cal-lock").hidden = open;

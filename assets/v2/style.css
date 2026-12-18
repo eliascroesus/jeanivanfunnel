@@ -902,3 +902,4 @@ body[data-page="applyform"] .booker__steps .on i { color: #fff; }
   body[data-page="applyform"] .booker { border-radius: 16px; }
   body[data-page="applyform"] .booker__cal, body[data-page="applyform"] .booker__cal .cal__frame { min-height: 0; height: 640px; }
 }
+.booker__form .field-err { margin-top: 7px; font-size: 13px; font-weight: 600; line-height: 1.35; color: #d1123a; }
